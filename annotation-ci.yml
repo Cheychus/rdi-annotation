@@ -9,10 +9,12 @@ annotate-arc:
     - ontology_annotation
 
   rules:
-    - if: "$CI_COMMIT_BRANCH && APPLY_ANNOTATION && $CI_PROJECT_TOPICS =~ /e!dal/"
+    - if: '$APPLY_ANNOTATION != "true"'
+      when: never
+    - if: "$CI_COMMIT_BRANCH && $CI_PROJECT_TOPICS =~ /e!dal/"
       variables:
         MAPPING: "https://raw.githubusercontent.com/Cheychus/rdi-annotation/refs/heads/main/mappings/edal.sssom.tsv"
-    - if: "$CI_COMMIT_BRANCH && APPLY_ANNOTATION && $CI_PROJECT_TOPICS =~ /bonares/"
+    - if: "$CI_COMMIT_BRANCH && $CI_PROJECT_TOPICS =~ /bonares/"
       variables:
         MAPPING: "https://raw.githubusercontent.com/Cheychus/rdi-annotation/refs/heads/main/mappings/bonares.sssom.tsv"
 
