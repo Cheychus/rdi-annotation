@@ -10,20 +10,28 @@ stages:
   - arc_summary
 
 annotate-arc:
-  stage: annotate
+  stage: .pre
   image: ghcr.io/cheychus/rdi-annotation:0.1.0
 
   tags:
     - ontology_annotation
 
   rules:
-    - if: "$CI_COMMIT_BRANCH"
-      when: manual
+    - if: "$CI_COMMIT_BRANCH && $CI_PROJECT_TOPICS =~ /e!dal/"
+      variables:
+        MAPPING: "https://raw.githubusercontent.com/Cheychus/rdi-annotation/refs/heads/main/mappings/edal.sssom.tsv"
+    - if: "$CI_COMMIT_BRANCH && $CI_PROJECT_TOPICS =~ /bonares/"
+      variables:
+        MAPPING: "https://raw.githubusercontent.com/Cheychus/rdi-annotation/refs/heads/main/mappings/bonares.sssom.tsv"
+
+    - when: never
 
   before_script:
     - git lfs install --local
 
   script:
+    - echo "Project topics $CI_PROJECT_TOPICS"
+    - echo "Selected mapping $MAPPING"
     - python /opt/annotator/annotate.py
 
     - git config user.name "Ontology annotation Bot"
