@@ -1,12 +1,15 @@
 import sssom
+import os
 from arctrl import ARC, ArcTable, CompositeColumn, CompositeCell, OntologyAnnotation
 
-MAPPING_PATH = "lims.sssom.tsv"
+MAPPING_PATH = os.environ["MAPPING"]
 ARC_PATH = "."
 
 
 def load_mapping(path: str):
+    print(f"Loading SSSOM mapping: {path}")
     mapping = sssom.parse_tsv(path)
+    print(f"Loaded {len(mapping.df)} mapping entries")
     return mapping
 
 

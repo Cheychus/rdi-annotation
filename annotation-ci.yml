@@ -1,17 +1,9 @@
 include:
   - template: Auto-DevOps.gitlab-ci.yml
 
-stages:
-  - annotate
-  - arc_json
-  - quality_report_generator
-  - quality_report
-  - generate_metadata
-  - arc_summary
-
 annotate-arc:
   stage: .pre
-  image: ghcr.io/cheychus/rdi-annotation:0.1.0
+  image: ghcr.io/cheychus/rdi-annotation:0.1.1
 
   tags:
     - ontology_annotation
