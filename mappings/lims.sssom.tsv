@@ -1,0 +1,31 @@
+# mapping_set_id: "https://example.org/mapping.sssom.tsv"
+# license: "https://creativecommons.org/publicdomain/zero/1.0/"
+# mapping_set_title: "Test_CI_CD"
+# mapping_set_description: "This mapping is for testing the automatic CI CD Pipeline to annotate ARCs automatically."
+# mapping_set_version: "1.0.0"
+# comment: "Created with Ontology-Harmonizer"
+# curie_map:
+#   "skos": "http://www.w3.org/2004/02/skos/core#"
+#   "semapv": "https://w3id.org/semapv/vocab/"
+#   "orcid": "https://orcid.org/"
+#   "mailto": "mailto:"
+#   "LIMS": "https://ipkg-gatersleben.de/#"
+#   "TDWG": "http://rs.tdwg.org/abcd/terms/"
+#   "EDAM": "http://edamontology.org/data_"
+#   "NCIT": "http://purl.obolibrary.org/obo/NCIT_"
+#   "et": "http://vocabs.lter-europe.net/EnvThes/"
+#   "schema": "https://schema.org/"
+#   "NCBITaxon": "http://purl.obolibrary.org/obo/NCBITaxon_"
+#   "BK": "http://uri.gbv.de/terminology/bk/"
+subject_id	subject_label	predicate_id	object_id	object_label	author_id	reviewer_id	mapping_justification	confidence	comment	mapping_date
+LIMS:ACCENAME	ACCENAME	skos:exactMatch	TDWG:accessionName	Accession Name	mailto:cichacki@ipk-gatersleben.de		semapv:ManualMappingCuration	1		2026-11-24
+LIMS:ACCENUMB	ACCENUMB	skos:exactMatch	TDWG:accessionNumber	Accession Number	mailto:cichacki@ipk-gatersleben.de		semapv:ManualMappingCuration	1		2026-11-24
+LIMS:ACCEURL	ACCEURL	skos:exactMatch	EDAM:1052	URL	mailto:cichacki@ipk-gatersleben.de		semapv:ManualMappingCuration	1		2026-11-24
+LIMS:ANCEST	ANCEST	skos:exactMatch	NCIT:C42609	Ancestor	mailto:cichacki@ipk-gatersleben.de		semapv:ManualMappingCuration	1		2026-11-24
+LIMS:ANNUALITY	ANNUALITY	skos:exactMatch	et:10325	annual	mailto:cichacki@ipk-gatersleben.de		semapv:ManualMappingCuration	1		2026-11-24
+LIMS:AVAILABILITY	AVAILABILITY	skos:exactMatch	schema:availability	availability	mailto:cichacki@ipk-gatersleben.de		semapv:ManualMappingCuration	1		2026-11-24
+LIMS:BREDCODE	BREDCODE	skos:exactMatch	NCIT:C93523	Breed Code	mailto:cichacki@ipk-gatersleben.de		semapv:ManualMappingCuration	1		2026-11-24
+LIMS:BREDNAME	BREDNAME	skos:exactMatch	TDWG:breed	Breed	mailto:cichacki@ipk-gatersleben.de		semapv:ManualMappingCuration	1		2026-11-24
+LIMS:GENUS	GENUS	skos:exactMatch	NCIT:C45292	Genus	mailto:cichacki@ipk-gatersleben.de		semapv:ManualMappingCuration	1		2026-11-25
+LIMS:Hordeum	Hordeum	skos:exactMatch	NCBITaxon:4512	Hordeum	mailto:cichacki@ipk-gatersleben.de		semapv:ManualMappingCuration	1		2026-11-25
+LIMS:USA	USA	skos:exactMatch	BK:15.87	USA	mailto:cichacki@ipk-gatersleben.de		semapv:ManualMappingCuration	1		2026-11-25

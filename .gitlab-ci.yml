@@ -1,0 +1,48 @@
+include:
+  - template: Auto-DevOps.gitlab-ci.yml
+
+stages:
+  - annotate
+  - arc_json
+  - quality_report_generator
+  - quality_report
+  - generate_metadata
+  - arc_summary
+
+variables:
+  APPLY_ANNOTATION: "true"
+  MAPPING_PATH: ".sssom/mapping.tsv" # später url
+
+annotate-arc:
+  stage: annotate
+  image: python:3.12-slim
+
+  tags:
+    - ontology_harmonizer
+
+  rules:
+    - if: '$CI_COMMIT_BRANCH && $APPLY_ANNOTATION == "true"'
+      when: manual
+
+  script:
+    - python annotate.py
+
+    - git config user.name "ARC Annotation Bot"
+    - git config user.email "arc-annotation@ci.local"
+
+    - git add isa.investigation.xlsx studies/ assays/
+
+    - |
+      if git diff --cached --quiet; then
+        echo "No changes detected"
+      else
+        git commit -m "Apply SSSOM ontology annotations"
+        git push "$CI_REPOSITORY_URL" "HEAD:$CI_COMMIT_BRANCH"
+      fi
+
+  artifacts:
+    paths:
+      - isa.investigation.xlsx
+      - studies/**/isa.study.xlsx
+      - assays/**/isa.assay.xlsx
+    expire_in: 1 hour
