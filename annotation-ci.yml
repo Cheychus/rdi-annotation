@@ -1,0 +1,47 @@
+include:
+  - template: Auto-DevOps.gitlab-ci.yml
+
+stages:
+  - annotate
+  - arc_json
+  - quality_report_generator
+  - quality_report
+  - generate_metadata
+  - arc_summary
+
+annotate-arc:
+  stage: annotate
+  image: ghcr.io/cheychus/rdi-annotation:0.1.0
+
+  tags:
+    - ontology_annotation
+
+  rules:
+    - if: "$CI_COMMIT_BRANCH"
+      when: manual
+
+  before_script:
+    - git lfs install --local
+
+  script:
+    - python /opt/annotator/annotate.py
+
+    - git config user.name "Ontology annotation Bot"
+    - git config user.email "ontology-annotation@ci.local"
+
+    - git add isa.investigation.xlsx studies/ assays/
+
+    - |
+      if git diff --cached --quiet; then
+        echo "No changes detected"
+      else
+        git commit -m "Apply SSSOM ontology annotations"
+        git push "$CI_REPOSITORY_URL" "HEAD:$CI_COMMIT_BRANCH"
+      fi
+
+  artifacts:
+    paths:
+      - isa.investigation.xlsx
+      - studies/**/isa.study.xlsx
+      - assays/**/isa.assay.xlsx
+    expire_in: 1 hour
