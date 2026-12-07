@@ -14,8 +14,13 @@
 #   "dcat": "http://www.w3.org/ns/dcat#"
 #   "sio": "http://semanticscience.org/resource/SIO_"
 #   "DCLD": "https://w3id.org/tib/datacite/class/"
+#   "bont": "http://ontology.bonsai.uno/core#"
+#   "h2kg": "https://w3id.org/h2kg/hydrogen-ontology#"
 subject_id	subject_label	predicate_id	object_id	object_label	author_id	reviewer_id	mapping_justification	confidence	comment	mapping_date
 BONARES:Spatial%20Data%20Acquisition	Spatial Data Acquisition	skos:exactMatch	EDAM:3077	Data acquisition	mailto:test@author		semapv:ManualMappingCuration	1		2026-12-07
 BONARES:Bounding%20Box	Bounding Box	skos:exactMatch	dcat:bbox	bounding box	mailto:test@author		semapv:ManualMappingCuration	1		2026-12-07
 BONARES:Coordinate%20Reference%20System	Coordinate Reference System	skos:exactMatch	sio:000320	coordinate system	mailto:test@author		semapv:ManualMappingCuration	1		2026-12-07
 BONARES:Processing%20Date	Processing Date	skos:exactMatch	DCLD:Date	Date	mailto:test@author		semapv:ManualMappingCuration	1		2026-12-07
+BONARES:Temporal%20Extent	Temporal Extent	skos:exactMatch	bont:hasTemporalExtent	temporal extent	mailto:test@author		semapv:ManualMappingCuration	1		2026-12-07
+BONARES:DOI	DOI	skos:exactMatch	EDAM:1188	DOI	mailto:test@author		semapv:ManualMappingCuration	1		2026-12-07
+BONARES:Agricultural%20Measurement	Agricultural Measurement	skos:exactMatch	h2kg:Measurement	Measurement	mailto:test@author		semapv:ManualMappingCuration	1		2026-12-07
