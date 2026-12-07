@@ -3,6 +3,7 @@ variables:
 
 annotate-arc:
   stage: .pre
+  allow_failure: true
   image: ghcr.io/cheychus/rdi-annotation:0.1.1
 
   tags:
