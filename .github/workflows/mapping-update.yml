@@ -1,0 +1,40 @@
+
+name: Trigger ARC reannotation
+
+on:
+  # Allow manual execution for testing
+  workflow_dispatch:
+
+  # TODO: Enable automatic execution after testing
+  # push:
+  #   branches:
+  #     - main
+  #   paths:
+  #     - 'mappings/*.sssom.tsv'
+
+jobs:
+  trigger-reannotation:
+    runs-on: ubuntu-latest
+
+    steps:
+      # Checkout the central annotation repository
+      # Full Git history is needed to identify changed mapping files
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      # Set up Python
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      # TODO: Install dependencies for GitLab API communication
+
+      # TODO: Identify mapping files changed by the push
+
+      # TODO: Execute trigger_reannotation.py
+      # Pass changed mappings and GitLab connection details
+
+      # TODO: Provide GitLab API credentials via GitHub Secrets
+
+      - run: echo "Mapping update workflow - not implemented yet"
