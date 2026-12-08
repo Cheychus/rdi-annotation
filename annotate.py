@@ -15,6 +15,9 @@ def load_mapping(path: str):
 
 def load_arc(path: str):
     arc = ARC.load(path)
+    # Workaround for arctrl LICENSE issue
+    if arc.License is not None:
+        arc.License.StaticHash = hash(arc.License)
     return arc
 
 
