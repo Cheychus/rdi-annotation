@@ -1,2 +1,2 @@
-arctrl=3.4.0
+arctrl==3.4.0
 sssom
